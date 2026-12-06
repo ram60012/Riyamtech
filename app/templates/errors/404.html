@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Page Not Found (404) — RiyamTech{% endblock %}
+{% block meta_description %}The page you requested could not be found on RiyamTech.{% endblock %}
+{% block content %}
+<section class="section"><div class="container" style="text-align:center;max-width:640px">
+  <h1>404 — Page Not Found</h1>
+  <p>Sorry, the page you were looking for doesn't exist or has been moved.</p>
+  <p><a class="btn btn-primary" href="{{ url_for('public.home') }}">Go to Homepage</a> <a class="btn btn-outline" href="{{ url_for('public.contact') }}">Contact Us</a></p>
+</div></section>
+{% endblock %}

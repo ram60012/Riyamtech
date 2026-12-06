@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('Our Process — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('How RiyamTech works: consultation, requirements analysis, solution planning, development & implementation, testing and ongoing support.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / Process</nav>
+  <div class="page-head"><h1>Our Process</h1><p>Six clear steps — so you always know where your project stands.</p></div>
+</div>
+<section class="section">
+  <div class="container grid grid-2 steps">
+    <article class="card step reveal"><h2>1. Initial Consultation</h2><p>We listen to your goals, challenges and budget, and answer your questions honestly.</p></article>
+    <article class="card step reveal"><h2>2. Requirements Analysis</h2><p>We map exactly what you need — features, users, systems and success measures.</p></article>
+    <article class="card step reveal"><h2>3. Solution Planning</h2><p>You get a clear plan, timeline and quote before any build work starts.</p></article>
+    <article class="card step reveal"><h2>4. Development &amp; Implementation</h2><p>We build in stages, with regular updates and chances for your feedback.</p></article>
+    <article class="card step reveal"><h2>5. Testing</h2><p>Thorough testing across devices and browsers, fixing issues before launch.</p></article>
+    <article class="card step reveal"><h2>6. Ongoing Support</h2><p>Launch is the start, not the end — maintenance, monitoring and improvements.</p></article>
+  </div>
+  <div class="container" style="margin-top:32px;text-align:center"><a class="btn btn-primary" href="{{ url_for('public.quote') }}">Start Your Project</a></div>
+</section>
+{% endblock %}

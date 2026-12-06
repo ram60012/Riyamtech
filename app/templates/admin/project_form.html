@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default("Project", true) }}{% endblock %}
+{% block meta_description %}RiyamTech admin: project.{% endblock %}
+{% block body_class %}admin-page{% endblock %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar" aria-label="Admin navigation">
+    <h2>Admin</h2>
+    <nav>
+      <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('admin.enquiries') }}">Enquiries</a>
+      <a href="{{ url_for('admin.quotes') }}">Quotes</a>
+      <a href="{{ url_for('admin.blog_list') }}">Blog Posts</a>
+      <a href="{{ url_for('admin.projects_list') }}">Projects</a>
+      <a href="{{ url_for('admin.services_list') }}">Services</a>
+      <a href="{{ url_for('admin.faq_list') }}">FAQs</a>
+      <a href="{{ url_for('admin.testimonials_list') }}">Testimonials</a>
+      <a href="{{ url_for('admin.settings') }}">Settings</a>
+      <a href="{{ url_for('admin.logout') }}">Logout</a>
+      <a href="{{ url_for('public.home') }}">View Website →</a>
+    </nav>
+  </aside>
+  <div class="admin-main">
+    <h1>Project</h1>
+<form method="post" action="{{ url_for('admin.project_edit', id=project.id) if project is defined and project is not none and project.id is defined else url_for('admin.project_new') }}" class="form-narrow" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-group">{{ form.title.label }} {{ form.title }} {% if form.title.errors %}<ul class="form-errors">{% for e in form.title.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.slug.label }} {{ form.slug }} {% if form.slug.errors %}<ul class="form-errors">{% for e in form.slug.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.description.label }} {{ form.description }} {% if form.description.errors %}<ul class="form-errors">{% for e in form.description.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.category.label }} {{ form.category }} {% if form.category.errors %}<ul class="form-errors">{% for e in form.category.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.technologies.label }} {{ form.technologies }} {% if form.technologies.errors %}<ul class="form-errors">{% for e in form.technologies.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.image_url.label }} {{ form.image_url }} {% if form.image_url.errors %}<ul class="form-errors">{% for e in form.image_url.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.is_sample.label }} {{ form.is_sample }} {% if form.is_sample.errors %}<ul class="form-errors">{% for e in form.is_sample.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.is_featured.label }} {{ form.is_featured }} {% if form.is_featured.errors %}<ul class="form-errors">{% for e in form.is_featured.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <button class="btn btn-primary" type="submit">Save Project</button>
+    </form>
+    {% if project is defined and project is not none and project.id is defined %}
+    <hr>
+    <form method="post" action="{{ url_for('admin.project_edit', id=project.id) }}" class="inline-form no-loading">
+      {{ form.hidden_tag() }}
+      <input type="hidden" name="delete" value="1">
+      <button class="btn btn-danger" type="submit" data-confirm="Are you sure you want to delete this? This cannot be undone.">Delete</button>
+      <a class="btn btn-outline" href="{{ url_for('admin.projects_list') }}">Back to List</a>
+    </form>
+    {% endif %}
+
+  </div>
+</div>
+{% endblock %}

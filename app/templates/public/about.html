@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('About RiyamTech — IT Solutions & Technology Consulting', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('Learn about RiyamTech: our story, mission, vision, values and approach to helping businesses embrace technology.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / About</nav>
+  <div class="page-head"><h1>About RiyamTech</h1><p>Technology, delivered clearly — for businesses that want reliable systems, not jargon.</p></div>
+</div>
+<section class="section">
+  <div class="container grid grid-2">
+    <div class="reveal"><h2>Our Story</h2><p>RiyamTech was founded to help businesses embrace technology with confidence. We work with small businesses, startups and professional organisations that need dependable IT, modern websites and digital tools — without the complexity or the inflated price tag.</p><p>From a first consultation to ongoing support, we stay focused on one thing: technology that works for your business, day after day.</p></div>
+    <div class="reveal"><h2>Our Approach</h2><p>We listen first, plan carefully, and build in small, testable steps. You always know what is happening, what it costs, and what comes next — no surprises.</p><p><a class="btn btn-outline" href="{{ url_for('public.process') }}">See Our Process →</a></p></div>
+  </div>
+</section>
+<section class="section section-alt">
+  <div class="container grid grid-3">
+    <article class="card reveal"><h2>Mission</h2><p>To give every business access to reliable, modern technology that helps it grow — delivered honestly, clearly and on time.</p></article>
+    <article class="card reveal"><h2>Vision</h2><p>A world where small and growing businesses can use technology as confidently as the largest companies.</p></article>
+    <article class="card reveal"><h2>Values</h2><ul><li><strong>Reliability</strong> — we do what we say we will do.</li><li><strong>Clarity</strong> — plain language, transparent pricing.</li><li><strong>Quality</strong> — built properly, tested thoroughly.</li><li><strong>Partnership</strong> — your goals come first.</li></ul></article>
+  </div>
+</section>
+<section class="section">
+  <div class="container" style="text-align:center">
+    <h2>Want to work with us?</h2>
+    <p><a class="btn btn-primary" href="{{ url_for('public.contact') }}">Get in Touch</a> <a class="btn btn-outline" href="{{ url_for('public.careers') }}">Careers</a></p>
+  </div>
+</section>
+{% endblock %}

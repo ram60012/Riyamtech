@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('Contact Us — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('Contact RiyamTech for IT solutions, web development, cloud services and digital support. Email hello@riyamtech.com.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / Contact</nav>
+  <div class="page-head"><h1>Contact Us</h1><p>Tell us what you need — we'll get back to you promptly.</p></div>
+</div>
+<section class="section">
+  <div class="container grid grid-2">
+    <form method="post" action="{{ url_for('public.contact') }}" class="form-narrow" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        <div class="form-group">{{ form.name.label }} {{ form.name }} {% if form.name.errors %}<ul class="form-errors">{% for e in form.name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+        <div class="form-group">{{ form.email.label }} {{ form.email }} {% if form.email.errors %}<ul class="form-errors">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+        <div class="form-group">{{ form.phone.label }} {{ form.phone }} {% if form.phone.errors %}<ul class="form-errors">{% for e in form.phone.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+        <div class="form-group">{{ form.company.label }} {{ form.company }} {% if form.company.errors %}<ul class="form-errors">{% for e in form.company.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">{{ form.service.label }} {{ form.service }} {% if form.service.errors %}<ul class="form-errors">{% for e in form.service.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+        <div class="form-group">{{ form.budget.label }} {{ form.budget }} {% if form.budget.errors %}<ul class="form-errors">{% for e in form.budget.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      </div>
+      <div class="form-group">{{ form.message.label }} {{ form.message }} {% if form.message.errors %}<ul class="form-errors">{% for e in form.message.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <button class="btn btn-primary" type="submit">Send Message</button>
+    </form>
+    <aside>
+      <div class="card"><h2>Other ways to reach us</h2><p>Email: <a href="mailto:hello@riyamtech.com">hello@riyamtech.com</a></p><p>Website: <a href="https://riyamtech.com">https://riyamtech.com</a></p><p>Prefer a structured quote? <a href="{{ url_for('public.quote') }}">Request a Quote</a></p></div>
+      <div class="card" style="margin-top:20px"><h2>What happens next?</h2><ol><li>We read your message and reply promptly.</li><li>We may ask a few clarifying questions.</li><li>You get clear next steps and, where relevant, a quote.</li></ol></div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

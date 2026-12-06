@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('Terms of Service — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('RiyamTech Terms of Service.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / Terms of Service</nav>
+  <div class="page-head"><h1>Terms of Service</h1></div>
+  <div class="notice"><strong>Editable starter content — requires legal review before use.</strong> This page is a starting template, not legal advice. Have it reviewed by a qualified professional before relying on it.</div>
+</div>
+<section class="section"><div class="container" style="max-width:800px">
+  <h2>1. Services</h2><p>RiyamTech provides IT solutions, technology consulting and digital services as agreed in writing with each client, including any quote or proposal accepted by the client.</p>
+  <h2>2. Quotes &amp; Payment</h2><p>Quotes are valid for the period stated in the quote. Payment terms are as set out in the relevant quote, proposal or invoice.</p>
+  <h2>3. Client Responsibilities</h2><p>Clients agree to provide accurate information, timely feedback and any materials reasonably needed to deliver the services.</p>
+  <h2>4. Intellectual Property</h2><p>Unless otherwise agreed in writing, work created for a client is licensed or assigned as set out in the relevant agreement.</p>
+  <h2>5. Limitation of Liability</h2><p>To the maximum extent permitted by law, RiyamTech's liability is limited as set out in the relevant agreement. Nothing in these terms excludes liability that cannot be excluded by law.</p>
+  <h2>6. Contact</h2><p>Questions: <a href="mailto:hello@riyamtech.com">hello@riyamtech.com</a>. See also our <a href="{{ url_for('public.privacy') }}">Privacy Policy</a> and <a href="{{ url_for('public.cookies') }}">Cookie Policy</a>.</p>
+</div></section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('Request a Quote — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('Request a free, no-obligation quote from RiyamTech for web development, software, cloud, IT support or digital services.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / Request a Quote</nav>
+  <div class="page-head"><h1>Request a Quote</h1><p>Describe your project and we'll send a clear, no-obligation quote.</p></div>
+</div>
+<section class="section">
+  <div class="container">
+    <form method="post" action="{{ url_for('public.quote') }}" class="form-narrow" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-grid">
+        <div class="form-group">{{ form.name.label }} {{ form.name }} {% if form.name.errors %}<ul class="form-errors">{% for e in form.name.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+        <div class="form-group">{{ form.email.label }} {{ form.email }} {% if form.email.errors %}<ul class="form-errors">{% for e in form.email.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+        <div class="form-group">{{ form.phone.label }} {{ form.phone }} {% if form.phone.errors %}<ul class="form-errors">{% for e in form.phone.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+        <div class="form-group">{{ form.company.label }} {{ form.company }} {% if form.company.errors %}<ul class="form-errors">{% for e in form.company.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      </div>
+      <div class="form-group">{{ form.services.label }} {{ form.services }} {% if form.services.errors %}<ul class="form-errors">{% for e in form.services.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.project_details.label }} {{ form.project_details }} {% if form.project_details.errors %}<ul class="form-errors">{% for e in form.project_details.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-grid">
+        <div class="form-group">{{ form.budget.label }} {{ form.budget }} {% if form.budget.errors %}<ul class="form-errors">{% for e in form.budget.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+        <div class="form-group">{{ form.contact_method.label }} {{ form.contact_method }} {% if form.contact_method.errors %}<ul class="form-errors">{% for e in form.contact_method.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      </div>
+      <button class="btn btn-primary" type="submit">Request My Quote</button>
+      <p class="meta" style="margin-top:12px">No obligation. We only use your details to respond to your quote request — see our <a href="{{ url_for('public.privacy') }}">Privacy Policy</a>.</p>
+    </form>
+  </div>
+</section>
+{% endblock %}

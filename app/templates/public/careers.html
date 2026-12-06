@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('Careers — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('Careers at RiyamTech. See open roles and how to apply.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / Careers</nav>
+  <div class="page-head"><h1>Careers at RiyamTech</h1><p>We are a small, growing team that cares about doing good work for real businesses.</p></div>
+</div>
+<section class="section">
+  <div class="container">
+    <p><strong>Note:</strong> Roles below are starter / placeholder listings. To apply for any role, or to express interest in future openings, please apply via our <a href="{{ url_for('public.contact') }}">contact form</a> and mention the role title in your message.</p>
+    <div class="grid grid-2">
+      {% if roles is defined and roles %}
+      {% for role in roles %}
+      <article class="card reveal"><h2>{{ role.title if role.title is defined else role }}</h2><p>{{ role.description if role.description is defined else '' }}</p><p><a class="btn btn-outline btn-sm" href="{{ url_for('public.contact') }}">Apply via Contact</a></p></article>
+      {% endfor %}
+      {% else %}
+      <article class="card"><h2>Web Developer</h2><p>Help us build modern, fast websites and web applications for our clients.</p><p><a class="btn btn-outline btn-sm" href="{{ url_for('public.contact') }}">Apply via Contact</a></p></article>
+      <article class="card"><h2>IT Support Specialist</h2><p>Support our clients' day-to-day technology, from setup to troubleshooting.</p><p><a class="btn btn-outline btn-sm" href="{{ url_for('public.contact') }}">Apply via Contact</a></p></article>
+      <article class="card"><h2>Cloud / Systems Engineer</h2><p>Design and maintain secure, reliable cloud infrastructure for clients.</p><p><a class="btn btn-outline btn-sm" href="{{ url_for('public.contact') }}">Apply via Contact</a></p></article>
+      <article class="card"><h2>General Expression of Interest</h2><p>Don't see a fit? Tell us what you do best — we keep expressions of interest on file.</p><p><a class="btn btn-outline btn-sm" href="{{ url_for('public.contact') }}">Apply via Contact</a></p></article>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

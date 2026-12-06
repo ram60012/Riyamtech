@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default(service.title ~ ' — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default(service.short_description or service.title, true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / <a href="{{ url_for('public.services') }}">Services</a> / {{ service.title }}</nav>
+  <div class="page-head"><h1>{{ service.title }}</h1><p>{{ service.description or service.short_description }}</p></div>
+</div>
+<section class="section">
+  <div class="container grid grid-2">
+    <div>
+      {% if service.content %}<div>{{ service.content }}</div>{% endif %}
+      {% if service.feature_list() %}
+      <h2>What's Included</h2>
+      <ul>
+        {% for feature in service.feature_list() %}
+        <li>{{ feature }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+    <aside>
+      {% if service.benefits %}
+      <div class="card"><h2>Benefits</h2><p>{{ service.benefits }}</p></div>
+      {% endif %}
+      <div class="card" style="margin-top:20px">
+        <h2>Interested in {{ service.title }}?</h2>
+        <p>Tell us about your project and we'll send a clear, no-obligation quote.</p>
+        <a class="btn btn-primary" href="{{ url_for('public.quote') }}">Request a Quote</a>
+        <a class="btn btn-outline" href="{{ url_for('public.contact') }}">Contact Us</a>
+      </div>
+    </aside>
+  </div>
+  <div class="container" style="margin-top:32px"><a href="{{ url_for('public.services') }}">← Back to All Services</a></div>
+</section>
+{% endblock %}

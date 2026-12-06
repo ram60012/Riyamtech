@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('Projects — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('See RiyamTech projects: sample work in web development, cloud, software and digital services.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / Projects</nav>
+  <div class="page-head"><h1>Our Projects</h1><p>Selected work — sample projects are labelled as such while our portfolio grows.</p></div>
+</div>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for project in projects %}
+      <article class="card reveal">
+        {% if project.image_url %}<img src="{{ project.image_url }}" alt="{{ project.title }}">{% endif %}
+        {% if project.is_sample %}<span class="badge badge-sample">Sample Project</span>{% endif %}
+        <h2>{{ project.title }}</h2>
+        <p>{{ project.description }}</p>
+        {% if project.category %}<p class="meta">{{ project.category }}</p>{% endif %}
+        {% if project.technologies %}<p class="meta">{{ project.technologies }}</p>{% endif %}
+        <a href="{{ url_for('public.project_detail', slug=project.slug) }}">View project →</a>
+      </article>
+      {% else %}
+      <p>No projects published yet. <a href="{{ url_for('public.contact') }}">Contact us</a> to discuss your project.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

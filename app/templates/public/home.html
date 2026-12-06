@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('RiyamTech — IT Solutions, Technology Consulting & Digital Services', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('RiyamTech helps businesses embrace technology through reliable IT solutions, modern web development, cloud services and custom digital solutions.', true) }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>Technology Solutions That Move Your Business Forward.</h1>
+    <p>RiyamTech helps businesses embrace technology through reliable IT solutions, modern web development, cloud services and custom digital solutions.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="{{ url_for('public.services') }}">Explore Our Services</a>
+      <a class="btn btn-outline" href="{{ url_for('public.contact') }}">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><h2>What We Do</h2><p>Practical technology, delivered clearly — from your website to your cloud infrastructure.</p></div>
+    <div class="grid grid-3">
+      {% for service in services %}
+      <article class="card reveal">
+        <h3>{{ service.title }}</h3>
+        <p>{{ service.short_description or service.description }}</p>
+        <a href="{{ url_for('public.service_detail', slug=service.slug) }}">Learn more →</a>
+      </article>
+      {% else %}
+      <article class="card"><h3>Web Development</h3><p>Modern, fast websites built for your business.</p><a href="{{ url_for('public.services') }}">Learn more →</a></article>
+      <article class="card"><h3>Cloud Services</h3><p>Secure, scalable cloud setup and migration.</p><a href="{{ url_for('public.services') }}">Learn more →</a></article>
+      <article class="card"><h3>IT Support</h3><p>Reliable day-to-day IT support for your team.</p><a href="{{ url_for('public.services') }}">Learn more →</a></article>
+      {% endfor %}
+    </div>
+    <p style="margin-top:24px"><a class="btn btn-outline" href="{{ url_for('public.services') }}">View All Services</a></p>
+  </div>
+</section>
+
+{% if featured_projects %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal"><h2>Featured Projects</h2><p>A selection of recent work.</p></div>
+    <div class="grid grid-3">
+      {% for project in featured_projects %}
+      <article class="card reveal">
+        {% if project.is_sample %}<span class="badge badge-sample">Sample Project</span>{% endif %}
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <a href="{{ url_for('public.project_detail', slug=project.slug) }}">View project →</a>
+      </article>
+      {% endfor %}
+    </div>
+    <p style="margin-top:24px"><a class="btn btn-outline" href="{{ url_for('public.projects') }}">View All Projects</a></p>
+  </div>
+</section>
+{% endif %}
+
+{% if latest_posts %}
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal"><h2>Latest from the Blog</h2></div>
+    <div class="grid grid-3">
+      {% for post in latest_posts %}
+      <article class="card reveal">
+        <p class="meta">{% if post.category %}{{ post.category.name }} · {% endif %}{{ (post.published_at or post.created_at).strftime('%d %B %Y') if (post.published_at or post.created_at) else '' }}</p>
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt }}</p>
+        <a href="{{ url_for('public.blog_post', slug=post.slug) }}">Read more →</a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head reveal"><h2>What Clients Say</h2><p class="meta">Sample/placeholder testimonials — replace with real client feedback before publishing.</p></div>
+    <div class="grid grid-3">
+      {% for t in testimonials %}
+      <blockquote class="card reveal testimonial">
+        <p>“{{ t.content }}”</p>
+        <footer>— {{ t.author }}{% if t.role %}, {{ t.role }}{% endif %}{% if t.company %}, {{ t.company }}{% endif %}</footer>
+        {% if t.is_sample %}<p class="meta">Sample testimonial</p>{% endif %}
+      </blockquote>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="section">
+  <div class="container card reveal" style="text-align:center">
+    <h2>Ready to talk about your project?</h2>
+    <p>Tell us what you need — we'll reply with clear next steps and honest advice.</p>
+    <a class="btn btn-primary" href="{{ url_for('public.quote') }}">Request a Quote</a>
+    <a class="btn btn-outline" href="{{ url_for('public.contact') }}">Contact Us</a>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('Industries We Serve — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('RiyamTech serves small businesses, startups, professional services, retail, healthcare & aged care, education and other organisations.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / Industries</nav>
+  <div class="page-head"><h1>Industries We Serve</h1><p>Technology solutions shaped around how your sector actually works.</p></div>
+</div>
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">
+      {% if industries is defined and industries %}
+      {% for industry in industries %}
+      <article class="card reveal"><h2>{{ industry.name if industry.name is defined else industry }}</h2><p>{{ industry.description if industry.description is defined else '' }}</p></article>
+      {% endfor %}
+      {% else %}
+      <article class="card"><h2>Small Businesses</h2><p>Affordable, reliable IT and websites that help small teams punch above their weight.</p></article>
+      <article class="card"><h2>Startups</h2><p>Fast, scalable foundations — from launch websites to cloud infrastructure.</p></article>
+      <article class="card"><h2>Professional Services</h2><p>Secure systems and polished digital presence for firms that run on trust.</p></article>
+      <article class="card"><h2>Retail</h2><p>E-commerce, point-of-sale support and websites that turn browsers into buyers.</p></article>
+      <article class="card"><h2>Healthcare &amp; Aged Care</h2><p>Dependable, privacy-conscious IT for care providers and their teams.</p></article>
+      <article class="card"><h2>Education</h2><p>Websites, learning tools and IT support for schools and training providers.</p></article>
+      <article class="card"><h2>Other Organisations</h2><p>Not-for-profits, community groups and growing organisations — talk to us about your needs.</p></article>
+      {% endif %}
+    </div>
+    <p style="margin-top:32px;text-align:center"><a class="btn btn-primary" href="{{ url_for('public.contact') }}">Discuss Your Industry</a></p>
+  </div>
+</section>
+{% endblock %}

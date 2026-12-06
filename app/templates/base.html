@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ title | default('RiyamTech — IT Solutions, Technology Consulting & Digital Services', true) }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ meta_description | default('RiyamTech helps businesses embrace technology through reliable IT solutions, modern web development, cloud services and custom digital solutions.', true) }}{% endblock %}">
+  <link rel="canonical" href="{{ canonical | default('https://riyamtech.com' ~ request.path, true) }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RiyamTech">
+  <meta property="og:title" content="{% block og_title %}{{ title | default('RiyamTech — IT Solutions, Technology Consulting & Digital Services', true) }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ meta_description | default('RiyamTech helps businesses embrace technology through reliable IT solutions, modern web development, cloud services and custom digital solutions.', true) }}{% endblock %}">
+  <meta property="og:url" content="{{ canonical | default('https://riyamtech.com' ~ request.path, true) }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title | default('RiyamTech — IT Solutions, Technology Consulting & Digital Services', true) }}">
+  <meta name="twitter:description" content="{{ meta_description | default('RiyamTech helps businesses embrace technology through reliable IT solutions, modern web development, cloud services and custom digital solutions.', true) }}">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "RiyamTech",
+    "url": "https://riyamtech.com",
+    "description": "IT Solutions, Technology Consulting and Digital Services.",
+    "email": "hello@riyamtech.com",
+    "sameAs": []
+  }
+  </script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="{{ url_for('public.home') }}" aria-label="RiyamTech — Home">
+        <svg class="logo-mark" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="8" fill="#0A1931"/><text x="18" y="25" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#00B4FF">R</text></svg>
+        <span class="logo-text">Riyam<span class="logo-accent">Tech</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="{{ url_for('public.home') }}">Home</a></li>
+          <li><a href="{{ url_for('public.about') }}">About</a></li>
+          <li class="has-dropdown">
+            <button class="dropdown-toggle" type="button" aria-expanded="false" aria-haspopup="true">Services <span aria-hidden="true">▾</span></button>
+            <ul class="dropdown" aria-label="Services">
+              <li><a href="{{ url_for('public.service_detail', slug='managed-it-services') }}">Managed IT Services</a></li>
+              <li><a href="{{ url_for('public.service_detail', slug='website-development') }}">Website Development</a></li>
+              <li><a href="{{ url_for('public.service_detail', slug='cloud-solutions') }}">Cloud Solutions</a></li>
+              <li><a href="{{ url_for('public.service_detail', slug='software-application-development') }}">Software &amp; Application Development</a></li>
+              <li><a href="{{ url_for('public.service_detail', slug='it-consulting') }}">IT Consulting</a></li>
+              <li><a href="{{ url_for('public.service_detail', slug='cybersecurity-solutions') }}">Cybersecurity Solutions</a></li>
+              <li><a href="{{ url_for('public.services') }}">All Services →</a></li>
+            </ul>
+          </li>
+          <li><a href="{{ url_for('public.industries') }}">Industries</a></li>
+          <li><a href="{{ url_for('public.process') }}">Process</a></li>
+          <li><a href="{{ url_for('public.projects') }}">Projects</a></li>
+          <li><a href="{{ url_for('public.blog') }}">Blog</a></li>
+          <li><a href="{{ url_for('public.faq') }}">FAQ</a></li>
+          <li><a href="{{ url_for('public.careers') }}">Careers</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a class="btn btn-outline" href="{{ url_for('public.contact') }}">Contact</a>
+          <a class="btn btn-primary" href="{{ url_for('public.quote') }}">Request a Quote</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    <div class="flash-wrap container" role="status">
+      {% for category, message in messages %}
+      <div class="flash flash-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  {% endwith %}
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="{{ url_for('public.home') }}"><span class="logo-text">Riyam<span class="logo-accent">Tech</span></span></a>
+        <p>IT Solutions, Technology Consulting and Digital Services. Reliable technology, delivered clearly and built to last.</p>
+        <p><a href="mailto:hello@riyamtech.com">hello@riyamtech.com</a><br><a href="https://riyamtech.com">https://riyamtech.com</a></p>
+      </div>
+      <nav aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="{{ url_for('public.service_detail', slug='managed-it-services') }}">Managed IT Services</a></li>
+          <li><a href="{{ url_for('public.service_detail', slug='website-development') }}">Website Development</a></li>
+          <li><a href="{{ url_for('public.service_detail', slug='cloud-solutions') }}">Cloud Solutions</a></li>
+          <li><a href="{{ url_for('public.service_detail', slug='software-application-development') }}">Software Development</a></li>
+          <li><a href="{{ url_for('public.service_detail', slug='it-consulting') }}">IT Consulting</a></li>
+          <li><a href="{{ url_for('public.service_detail', slug='cybersecurity-solutions') }}">Cybersecurity</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Company">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="{{ url_for('public.about') }}">About</a></li>
+          <li><a href="{{ url_for('public.industries') }}">Industries</a></li>
+          <li><a href="{{ url_for('public.process') }}">Our Process</a></li>
+          <li><a href="{{ url_for('public.projects') }}">Projects</a></li>
+          <li><a href="{{ url_for('public.blog') }}">Blog</a></li>
+          <li><a href="{{ url_for('public.careers') }}">Careers</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Support">
+        <h3>Support</h3>
+        <ul>
+          <li><a href="{{ url_for('public.contact') }}">Contact Us</a></li>
+          <li><a href="{{ url_for('public.quote') }}">Request a Quote</a></li>
+          <li><a href="{{ url_for('public.faq') }}">FAQ</a></li>
+          <li><a href="{{ url_for('public.privacy') }}">Privacy Policy</a></li>
+          <li><a href="{{ url_for('public.terms') }}">Terms of Service</a></li>
+          <li><a href="{{ url_for('public.cookies') }}">Cookie Policy</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© {{ current_year | default(2026, true) }} RiyamTech. All rights reserved.</p>
+      <p><a href="{{ url_for('public.privacy') }}">Privacy</a> · <a href="{{ url_for('public.terms') }}">Terms</a> · <a href="{{ url_for('public.cookies') }}">Cookies</a></p>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">↑</button>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default('Cookie Policy — RiyamTech', true) }}{% endblock %}
+{% block meta_description %}{{ meta_description | default('RiyamTech Cookie Policy.', true) }}{% endblock %}
+{% block content %}
+<div class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="{{ url_for('public.home') }}">Home</a> / Cookie Policy</nav>
+  <div class="page-head"><h1>Cookie Policy</h1></div>
+  <div class="notice"><strong>Editable starter content — requires legal review before use.</strong> This page is a starting template, not legal advice. Have it reviewed by a qualified professional before relying on it.</div>
+</div>
+<section class="section"><div class="container" style="max-width:800px">
+  <h2>1. What Are Cookies?</h2><p>Cookies are small text files stored on your device when you visit a website. They help the site work and remember your preferences.</p>
+  <h2>2. Cookies We Use</h2><p>This site may use strictly necessary cookies (for example, to keep you signed in to the admin area and to protect forms) and, if enabled, analytics cookies to understand how visitors use the site.</p>
+  <h2>3. Managing Cookies</h2><p>You can control or delete cookies through your browser settings. Blocking strictly necessary cookies may affect how the site works.</p>
+  <h2>4. Contact</h2><p>Questions: <a href="mailto:hello@riyamtech.com">hello@riyamtech.com</a>. See also our <a href="{{ url_for('public.privacy') }}">Privacy Policy</a> and <a href="{{ url_for('public.terms') }}">Terms of Service</a>.</p>
+</div></section>
+{% endblock %}

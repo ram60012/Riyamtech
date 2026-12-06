@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ title | default("Service", true) }}{% endblock %}
+{% block meta_description %}RiyamTech admin: service.{% endblock %}
+{% block body_class %}admin-page{% endblock %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar" aria-label="Admin navigation">
+    <h2>Admin</h2>
+    <nav>
+      <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('admin.enquiries') }}">Enquiries</a>
+      <a href="{{ url_for('admin.quotes') }}">Quotes</a>
+      <a href="{{ url_for('admin.blog_list') }}">Blog Posts</a>
+      <a href="{{ url_for('admin.projects_list') }}">Projects</a>
+      <a href="{{ url_for('admin.services_list') }}">Services</a>
+      <a href="{{ url_for('admin.faq_list') }}">FAQs</a>
+      <a href="{{ url_for('admin.testimonials_list') }}">Testimonials</a>
+      <a href="{{ url_for('admin.settings') }}">Settings</a>
+      <a href="{{ url_for('admin.logout') }}">Logout</a>
+      <a href="{{ url_for('public.home') }}">View Website →</a>
+    </nav>
+  </aside>
+  <div class="admin-main">
+    <h1>Service</h1>
+<form method="post" action="{{ url_for('admin.service_edit', id=service.id) if service is defined and service is not none and service.id is defined else url_for('admin.service_new') }}" class="form-narrow" novalidate>
+      {{ form.hidden_tag() }}
+      <div class="form-group">{{ form.title.label }} {{ form.title }} {% if form.title.errors %}<ul class="form-errors">{% for e in form.title.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.slug.label }} {{ form.slug }} {% if form.slug.errors %}<ul class="form-errors">{% for e in form.slug.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.short_description.label }} {{ form.short_description }} {% if form.short_description.errors %}<ul class="form-errors">{% for e in form.short_description.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.description.label }} {{ form.description }} {% if form.description.errors %}<ul class="form-errors">{% for e in form.description.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.icon.label }} {{ form.icon }} {% if form.icon.errors %}<ul class="form-errors">{% for e in form.icon.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.features.label }} {{ form.features }} {% if form.features.errors %}<ul class="form-errors">{% for e in form.features.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.benefits.label }} {{ form.benefits }} {% if form.benefits.errors %}<ul class="form-errors">{% for e in form.benefits.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.order.label }} {{ form.order }} {% if form.order.errors %}<ul class="form-errors">{% for e in form.order.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <div class="form-group">{{ form.is_active.label }} {{ form.is_active }} {% if form.is_active.errors %}<ul class="form-errors">{% for e in form.is_active.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}</div>
+      <button class="btn btn-primary" type="submit">Save Service</button>
+    </form>
+    <p style="margin-top:16px"><a class="btn btn-outline" href="{{ url_for('admin.services_list') }}">Back to List</a></p>
+
+  </div>
+</div>
+{% endblock %}

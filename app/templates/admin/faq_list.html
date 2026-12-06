@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}FAQs — RiyamTech{% endblock %}
+{% block meta_description %}RiyamTech admin: faqs.{% endblock %}
+{% block body_class %}admin-page{% endblock %}
+{% block content %}
+<div class="admin-layout">
+  <aside class="admin-sidebar" aria-label="Admin navigation">
+    <h2>Admin</h2>
+    <nav>
+      <a href="{{ url_for('admin.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('admin.enquiries') }}">Enquiries</a>
+      <a href="{{ url_for('admin.quotes') }}">Quotes</a>
+      <a href="{{ url_for('admin.blog_list') }}">Blog Posts</a>
+      <a href="{{ url_for('admin.projects_list') }}">Projects</a>
+      <a href="{{ url_for('admin.services_list') }}">Services</a>
+      <a href="{{ url_for('admin.faq_list') }}">FAQs</a>
+      <a href="{{ url_for('admin.testimonials_list') }}">Testimonials</a>
+      <a href="{{ url_for('admin.settings') }}">Settings</a>
+      <a href="{{ url_for('admin.logout') }}">Logout</a>
+      <a href="{{ url_for('public.home') }}">View Website →</a>
+    </nav>
+  </aside>
+  <div class="admin-main">
+    <h1>FAQs</h1>
+<p><a class="btn btn-primary btn-sm" href="{{ url_for('admin.faq_new') }}">New FAQ</a></p>
+{% if faqs %}<div class="table-wrap"><table><thead><tr><th>Question</th><th>Actions</th></tr></thead><tbody>
+{% for faq in faqs %}<tr><td>{{ faq.question }}</td><td><a href="{{ url_for('admin.faq_edit', id=faq.id) }}">Edit</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<p>No FAQs yet.</p>{% endif %}
+  </div>
+</div>
+{% endblock %}
